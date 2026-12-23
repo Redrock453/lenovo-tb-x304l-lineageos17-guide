@@ -23,6 +23,24 @@
 | Стоковая ОС | Android 8.1, загрузчик заблокирован, «OEM unlock» неактивен |
 | Ядро | 3.18.140 (сборка LineageOS 2021-04-08); аудио-библиотеки на этой сборке 32-битные |
 
+## Рекомендуемый стартовый набор
+
+Минимальный «рабочий набор» после прошивки (подробности и шаги — в
+[docs/03](docs/03-software-and-mods.md#стартовый-рабочий-набор)):
+
+| # | Программа | Версия (проверено) | Зачем | Подробности |
+|---|---|---|---|---|
+| 1 | **Magisk** | v27.0 | root + Zygisk, Enforce DenyList, скрытие приложения Magisk для банковских приложений | [docs/02](docs/02-lineageos-and-magisk.md#5-скрытие-root-для-банковских-приложений), [docs/03](docs/03-software-and-mods.md#1-magisk--root-и-скрытие) |
+| 2 | **Termux** (сборка F-Droid) + **Termux:Boot** | 0.118.3 | полноценный Linux-userspace, `sshd` на порту 8022, базовые CLI-утилиты | [docs/03](docs/03-software-and-mods.md#2-termux--termuxboot), [scripts/termux-starter-setup.sh](scripts/termux-starter-setup.sh) |
+| 3 | **DroidTop** | 1.12.1 (root-режим) | живой монитор CPU / RAM / GPU / температур | [docs/03](docs/03-software-and-mods.md#3-droidtop) |
+| 4 | **Brave Browser** (Stable, arm64) | 1.101.68 | браузер со встроенным блокировщиком рекламы, достаточно лёгкий для Snapdragon 425 / 2 ГБ | [docs/03](docs/03-software-and-mods.md#4-brave-browser) |
+
+**Опционально:** [JamesDSP](docs/03-software-and-mods.md#опционально-jamesdsp-системный-эквалайзер) v6.1 —
+системный аудио-эквалайзер (Magisk-модуль + `james.dsp`). Приятный мод, но в базовый набор не входит.
+
+Привычка, которая окупается: снимок состояния до и после каждого изменения —
+[scripts/snap-tb.sh](scripts/snap-tb.sh), см. [docs/04](docs/04-snapshots-and-todo.md).
+
 ## Итоговое состояние
 
 | Слой | Что стоит |
@@ -44,10 +62,11 @@
 |---|---|
 | [docs/01-edl-backup-and-unlock.md](docs/01-edl-backup-and-unlock.md) | EDL, firehose-лоадер, read-only дамп 45 критичных разделов (system/cache/userdata пропущены), разблокировка через `devinfo`, TWRP |
 | [docs/02-lineageos-and-magisk.md](docs/02-lineageos-and-magisk.md) | LineageOS 17.1 + GApps, бутлуп `forceencrypt=footer` и его фикс, Magisk v31.1 → v27.0 |
-| [docs/03-software-and-mods.md](docs/03-software-and-mods.md) | Каталог ПО с версиями, источниками и SHA256, JamesDSP и гонка загрузки, системные настройки |
+| [docs/03-software-and-mods.md](docs/03-software-and-mods.md) | Стартовый рабочий набор, каталог ПО с версиями, источниками и SHA256, JamesDSP (опционально) и гонка загрузки, системные настройки |
 | [docs/04-snapshots-and-todo.md](docs/04-snapshots-and-todo.md) | Снимки состояния до/после, пути бэкапов, отложенные задачи |
 | [scripts/99-edl.rules](scripts/99-edl.rules) | udev-правило для EDL (05c6:9008) на Linux-ПК |
 | [scripts/snap-tb.sh](scripts/snap-tb.sh) | Снимок состояния планшета через ADB |
+| [scripts/termux-starter-setup.sh](scripts/termux-starter-setup.sh) | Стартовая настройка Termux: базовые пакеты, `sshd`, автозапуск через Termux:Boot |
 | [scripts/99-jamesdsp-audio-restart.sh](scripts/99-jamesdsp-audio-restart.sh) | Magisk service.d: перезапуск аудио-HAL после загрузки |
 | [scripts/SetWp.java](scripts/SetWp.java) | Установка обоев (дом + экран блокировки) через `WallpaperManager` |
 

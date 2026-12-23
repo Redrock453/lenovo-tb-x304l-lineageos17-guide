@@ -39,8 +39,8 @@ Magisk+Termux, Magisk 27, Termux SSH, Brave, JamesDSP, виджета нагру
    сбрасывается.
 2. **Доступ Termux к общему хранилищу** — `termux-setup-storage` (разрешение
    READ/WRITE_EXTERNAL_STORAGE), чтобы появился `~/storage`.
-3. **Остальные пакеты Termux** — доустановить оставшиеся 81 пакет из сохранённого
-   `termux-pkgs.txt` (git, python, nodejs, tmux, ripgrep, termux-services и др.).
+3. **Остальные пакеты Termux** — базовый набор ставит [scripts/termux-starter-setup.sh](../scripts/termux-starter-setup.sh);
+   дальше доустановить остальные 81 пакет из сохранённого `termux-pkgs.txt` (nodejs, termux-services и др.).
 4. **SD-карта.** 64 ГБ: проверить, отформатировать (или Adoptable Storage — не рекомендуется
    на слабой eMMC/2 ГБ RAM) и решить, что на ней хранить. Копия данных карты уже снята.
 5. (Необязательно) Удалить **Brave Nightly**, оставить stable.

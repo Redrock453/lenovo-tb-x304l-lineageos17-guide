@@ -3,7 +3,69 @@
 Состояние на 2026-12-22, LineageOS 17.1 + Magisk v27.0. Адрес планшета в локальной сети
 ниже обозначен `<TABLET_IP>` (пример: `192.168.x.x`).
 
+## Стартовый рабочий набор
+
+Это минимум, с которого стоит начать на свежепрошитом TB-X304L: **Magisk, Termux (+ Termux:Boot),
+DroidTop, Brave**. Всё остальное (JamesDSP и т. п.) — по желанию, см. ниже «Опционально».
+Порядок установки — как в списке: сначала root, затем остальное.
+
+### 1. Magisk — root и скрытие
+
+- Версия **v27.0** (`27.0:MAGISK:R`), ставится zip-ом из TWRP — см. [docs/02](02-lineageos-and-magisk.md#4-magisk).
+  Magisk v31.1 на этой сборке вёл себя хуже — не рекомендуется.
+- Для банковских приложений: Zygisk → Enforce DenyList → Configure DenyList (приложения,
+  `com.google.android.gms` + `com.google.android.gms.unstable`, `com.android.vending`) → Hide the Magisk app →
+  перезагрузка. Пошагово: [docs/02, раздел 5](02-lineageos-and-magisk.md#5-скрытие-root-для-банковских-приложений).
+- Если приложение всё ещё проверяет Play Integrity — модули PlayIntegrityFix / Shamiko (не проверялись).
+
+### 2. Termux + Termux:Boot
+
+- Источник: **F-Droid** (f-droid.org) — основной источник открытого ПО для Android, и именно
+  оттуда нужно брать Termux и его плагины. **Не из Play Store.** Версия, с которой всё проверено: 0.118.3.
+- Поставьте F-Droid, из него — **Termux** и **Termux:Boot** (при желании и Termux:Styling). Все три —
+  из одного источника.
+- Запустите Termux и выполните скрипт [scripts/termux-starter-setup.sh](../scripts/termux-starter-setup.sh):
+  он ставит стартовый набор CLI (`openssh git python curl wget rsync tmux htop nano vim jq ripgrep`)
+  и создаёт автозапуск `sshd`. Вручную то же самое:
+
+```sh
+pkg update -y && pkg upgrade -y
+pkg install -y openssh git python curl wget rsync tmux htop nano vim jq ripgrep
+termux-setup-storage        # разрешение на общее хранилище (появится ~/storage)
+```
+
+- **Termux:Boot** нужно один раз открыть (иначе Android не разрешит ему запускаться при загрузке).
+- `sshd` слушает порт **8022**; детали входа по ключам и `ssh tablet` — в разделе
+  «Termux, Termux:Boot, Termux:Styling, SSH» ниже.
+
+### 3. DroidTop
+
+- Версия **1.12.1** (GPL-3.0), **Root-режим**: живой оверлей/монитор CPU, RAM, GPU (Adreno 308 по
+  спецификации SoC) и температур, где их отдаёт ядро; без root часть данных недоступна.
+- Ставится APK-файлом (хэш — в сводной таблице ниже). При первом запуске выберите Root-режим и разрешите `su`
+  во всплывающем окне Magisk. Не добавляйте DroidTop в DenyList.
+- Необязательно: разрешение «Поверх других окон» для оверлея.
+
+### 4. Brave Browser
+
+- **Stable, arm64** — проверено `1.101.68` (`BraveMonoarm64.apk`, minSdk 29 — подходит для Android 10).
+- Встроенный блокировщик рекламы (Shields) и достаточно лёгкий для Snapdragon 425 / 2 ГБ RAM;
+  не держите много открытых вкладок.
+- Play Store может предложить Brave **Nightly** — ставьте именно stable.
+
+### Привычки: тёмная тема и снимки состояния
+
+- Тёмная тема: `settings put secure ui_night_mode 2`.
+- Снимок состояния до и после каждого изменения — [scripts/snap-tb.sh](../scripts/snap-tb.sh), см. [docs/04](04-snapshots-and-todo.md).
+
+### Опционально
+
+- **JamesDSP** (системный эквалайзер) — приятный аудио-мод, но не часть базового набора:
+  [раздел ниже](#опционально-jamesdsp-системный-эквалайзер).
+
 ## Сводка
+
+Ядро стартового набора — Magisk, Termux (+ Termux:Boot), DroidTop, Brave; JamesDSP — опционально.
 
 | Компонент | Версия | Источник | SHA256 |
 |---|---|---|---|
@@ -48,7 +110,7 @@ Host tablet
 - В Play Store на планшете предлагается **Brave Nightly** (`com.brave.browser_nightly`);
   он тоже оказался установлен. Для стабильной работы используем stable; Nightly можно удалить.
 
-## JamesDSP (системный эквалайзер)
+## Опционально: JamesDSP (системный эквалайзер)
 
 - Модуль Magisk `ainur_jamesdsp` v6.1, пакет `james.dsp` (вариант интерфейса выбирается при установке модуля), 32-битная
   `libjamesdsp.so` (userspace аудио на этой сборке — 32-битный).
