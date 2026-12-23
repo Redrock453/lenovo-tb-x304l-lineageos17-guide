@@ -1,0 +1,5 @@
+# Qualcomm EDL (HS-USB QDLoader 9008) — доступ без root для группы uucp
+# Положить в /etc/udev/rules.d/99-edl.rules, затем:
+#   sudo udevadm control --reload-rules && sudo udevadm trigger
+# На Debian/Ubuntu: замените GROUP на plugdev/dialout или добавьте TAG+="uaccess"
+SUBSYSTEM=="usb", ATTRS{idVendor}=="05c6", ATTRS{idProduct}=="9008", MODE="0660", GROUP="uucp"
